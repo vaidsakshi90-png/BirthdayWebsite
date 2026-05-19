@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love</title>
+    <style>
+        /* Core Design System & Global Styles */
+        :root {
+            --primary-color: #E0B0FF; /* Soft Lavender */
+            --secondary-color: #A066CC; /* Muted Purple */
+            --background-color: #121212; /* Deep Space Black */
+            --text-color: #EAEAEA;
+            --font-primary: 'Georgia', serif;
+            --font-secondary: 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: var(--font-primary);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 5vh 0;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin: 0;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: var(--background-color);
+            border: 4px solid var(--primary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .right::after {
+            left: -16px;
+        }
+
+        .content {
+            padding: 20px 30px;
+            background-color: #1e1e1e;
+            position: relative;
+            border-radius: 6px;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 10s ease-in-out;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+
+        /* Reasons I Love You Section */
+        .reasons-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reason {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        /* Birthday Cake Section */
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 5rem;
+        }
+
+        /* Simple CSS Birthday Cake */
+        .cake {
+            position: relative;
+            width: 250px;
+            height: 200px;
+        }
+
+        .plate {
+            width: 270px;
+            height: 110px;
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            background-color: #ccc;
+            border-radius: 50%;
+        }
+
+        .layer {
+            position: absolute;
+            width: 250px;
+            height: 100px;
+            background-color: #A066CC;
+            border-radius: 50% / 25%;
+        }
+
+        .top {
+            top: 0;
+        }
+
+        .middle {
+            top: 30px;
+        }
+
+        .bottom {
+            top: 60px;
+        }
+
+        .candle {
+            background-color: #E0B0FF;
+            width: 10px;
+            height: 50px;
+            border-radius: 5px 5px 0 0;
+            position: absolute;
+            top: -50px;
+            left: 120px;
+        }
+
+        .flame {
+            width: 10px;
+            height: 20px;
+            background-color: orange;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -20px;
+            animation: flicker 1s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.2); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1>Happy Birthday, My Love</h1>
+            <p>Our story is my favorite.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Timeline Section -->
+        <section id="timeline-section">
+            <h2>Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-container left">
+                    <div class="content">
+                        <h3>Our First Date</h3>
+                        <p>Where it all began. I'll never forget the way you smiled.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="content">
+                        <h3>Our First Trip</h3>
+                        <p>Exploring new places with you is my favorite adventure.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left">
+                    <div class="content">
+                        <h3>Moving In Together</h3>
+                        <p>Building a home with my best friend.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section id="gallery-section">
+            <h2>Moments We've Shared</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300.png?text=Our+First+Picture" alt="Our First Picture">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300.png?text=Vacation+Memory" alt="Vacation Memory">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://via.placeholder.com/400x300.png?text=Silly+Moments" alt="Silly Moments">
+                </div>
+            </div>
+        </section>
+
+        <!-- Heartfelt Message Section -->
+        <section id="message-section">
+            <h2>A Letter to You</h2>
+            <p>My dearest, with every year that passes, my love for you grows deeper. You are my confidant, my greatest support, and the one who makes my world brighter. Today, we celebrate you and the incredible person you are. I can't wait to see what adventures the next year brings us. Happy birthday, my love.</p>
+        </section>
+
+        <!-- Reasons I Love You Section -->
+        <section id="reasons-section">
+            <h2>Reasons I Love You</h2>
+            <ul class="reasons-list">
+                <li class="reason">Your infectious laugh.</li>
+                <li class="reason">The way you look at me.</li>
+                <li class="reason">Your kind and generous heart.</li>
+                <li class="reason">You always know how to make me smile.</li>
+            </ul>
+        </section>
+
+        <!-- Birthday Cake Section -->
+        <section id="cake-section">
+            <h2>Make a Wish!</h2>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer top"></div>
+                    <div class="layer middle"></div>
+                    <div class="layer bottom"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Particle.js Configuration
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#E0B0FF"
+                },
+                "shape": {
+                    "type": "circle",
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#A066CC",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "repulse"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Reveal reasons on scroll
+        const reasons = document.querySelectorAll('.reason');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reasons.forEach(reason => {
+                const elementTop = reason.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reason.style.opacity = '1';
+                    reason.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+    </script>
+</body>
+</html>```
